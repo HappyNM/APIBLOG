@@ -12,12 +12,13 @@ dotenv.config();
 
 //setup express app
 const app= express()
+//allow access from frontend
 
 
 // we will be fetching/working with json(key-valuepair) to enable req.body
 app.use(express.json({limit:'10mb'}));
 //enable CORS
-app.use(cors());
+app.use(cors({ origin: 'http://localhost:3000',credentials:true }));
 
 // make the uploads folder publicly accessible(access from frontend)
 app.use("/uploads", express.static("uploads"));
